@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark Age Dominion — Sovereign Realms</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#090b10;--panel:#11151c;--line:#343943;--muted:#9299a3;--gold:#d8b875;--white:#f4eee1;--ember:#de7950;--blue:#8eb2d4}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#080a0e;color:#eee8dd;font-family:Manrope,system-ui,sans-serif;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 42%,#24262b 0,#111318 45%,#080a0e 100%)}
+.app{height:100%;min-height:570px;display:grid;grid-template-rows:66px 1fr 30px;max-width:1800px;margin:auto;padding:0 24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff15;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:14px}.sigil{width:34px;height:34px;border:1px solid #c9aa6c;border-radius:50%;display:grid;place-items:center;color:#e3c787;font-family:Cinzel,serif;font-size:19px;box-shadow:0 0 18px #d4ae6025}
+.brand h1{font:600 16px Cinzel,serif;letter-spacing:.11em;margin:0;color:#f2e7d0}.brand small{display:block;color:#9da0a4;font-size:9px;letter-spacing:.21em;margin-top:3px;text-transform:uppercase}
+.header-right{display:flex;gap:22px;align-items:center;color:#aab0b8;font-size:10px;letter-spacing:.15em;text-transform:uppercase}.live{color:#d8b875;display:flex;align-items:center;gap:8px}.live:before{content:'';width:6px;height:6px;background:#d8b875;border-radius:50%;box-shadow:0 0 9px #d8b875}
+.layout{display:grid;grid-template-columns:245px minmax(420px,1fr) 245px;gap:16px;min-height:0;padding:16px 0 8px}
+.panel{background:linear-gradient(145deg,#171a20eF,#101318ed);border:1px solid #ffffff15;box-shadow:0 16px 42px #0005,inset 0 1px #ffffff08;position:relative;overflow:hidden}.left-panel,.right-panel{padding:18px 16px;display:flex;flex-direction:column;gap:15px}.eyebrow{font-size:9px;letter-spacing:.2em;color:#a2a4a8;text-transform:uppercase}.panel-title{font:500 17px Cinzel,serif;color:#f1e8d8;margin:5px 0 0}.divider{height:1px;background:linear-gradient(90deg,#c8a66770,#ffffff10,transparent);margin:1px 0}
+.turn-card{padding:12px;background:#ffffff06;border:1px solid #ffffff12;display:flex;align-items:center;gap:12px}.faction-mark{height:36px;width:36px;border-radius:50%;display:grid;place-items:center;font:20px Cinzel,serif;border:1px solid #d6bd8366;color:#e5ca8a;background:radial-gradient(circle,#d2b77824,transparent 70%)}.turn-name{font:500 13px Cinzel,serif}.turn-caption{font-size:9px;color:#a5a8ad;letter-spacing:.13em;text-transform:uppercase;margin-top:4px}.turn-pip{margin-left:auto;width:7px;height:7px;border-radius:50%;background:#dfc783;box-shadow:0 0 10px #dfc783}
+.stat-row{display:flex;justify-content:space-between;color:#9ea3aa;font-size:10px}.stat-row strong{color:#e9dfcf;font-weight:600}.section-label{color:#d4bd86;font:500 10px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase}
+.roster{display:grid;grid-template-columns:1fr 1fr;gap:7px}.roster-item{border:1px solid #ffffff12;background:#ffffff04;padding:8px 7px;display:flex;align-items:center;gap:7px;min-height:40px}.mini-token{width:23px;height:23px;border:1px solid #c8b07b66;color:#e2d4b0;display:grid;place-items:center;font:13px Cinzel,serif;border-radius:50%;background:radial-gradient(circle,#d3bc7d21,transparent)}.roster-item span:last-child{font-size:10px;color:#b9b8b2}.roster-item b{color:#eee4d0;font-weight:600;font-size:10px;margin-left:auto}
+.selected-box{min-height:96px;padding:12px;background:linear-gradient(140deg,#d7b76f12,#ffffff03);border:1px solid #d7b76f32}.selected-name{font:500 14px Cinzel,serif;color:#f0dfb8;margin:0 0 5px}.selected-detail{font-size:10px;line-height:1.55;color:#a9adb1}.hint{font-size:10px;color:#a5a9ae;line-height:1.6}.hint strong{color:#e2d4b0;font-weight:500}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.btn{cursor:pointer;border:1px solid #ffffff26;background:#ffffff08;color:#e7dfd1;padding:10px 8px;font:600 9px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:.18s}.btn:hover{border-color:#d6b976;color:#f1d89e;background:#d6b97612}.btn.primary{background:linear-gradient(110deg,#b1935d,#d6bd84);color:#171717;border-color:#e1c98d}.btn.primary:hover{filter:brightness(1.13)}.btn:disabled{opacity:.42;cursor:default}.center-stage{position:relative;min-width:0;min-height:0;display:flex;align-items:stretch;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#37342d44 0,transparent 68%)}
+#board{width:100%;height:100%;display:block;touch-action:none}.board-caption{position:absolute;top:10px;left:12px;pointer-events:none;color:#ccc2af;font:500 10px Cinzel,serif;letter-spacing:.15em;text-transform:uppercase;text-shadow:0 2px 6px #000}.board-caption span{color:#898985;font:9px Manrope,sans-serif;letter-spacing:.12em;display:block;margin-top:5px}.corner-legend{position:absolute;right:12px;top:10px;color:#9b9b96;text-align:right;font-size:8px;line-height:1.6;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}.toast{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);padding:8px 13px;background:#111720dc;border:1px solid #d8b87555;color:#ead6a6;font-size:10px;letter-spacing:.07em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}.toast.show{opacity:1}.footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff12;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#7e838a}.footer span:last-child{color:#b6a778}
+.overlay{position:fixed;inset:0;z-index:10;background:#080a0eeF;display:grid;place-items:center;padding:20px;backdrop-filter:blur(8px)}.modal{width:min(720px,100%);border:1px solid #d4b97855;background:linear-gradient(145deg,#1b1e23,#101216);box-shadow:0 30px 100px #000b;padding:32px;position:relative}.modal:before,.modal:after{content:'';position:absolute;width:24px;height:24px;border-color:#d8b875;border-style:solid}.modal:before{top:8px;left:8px;border-width:1px 0 0 1px}.modal:after{right:8px;bottom:8px;border-width:0 1px 1px 0}.modal h2{font:500 26px Cinzel,serif;letter-spacing:.06em;margin:8px 0;color:#f2e7cf}.modal p{color:#aeb0b1;font-size:12px;line-height:1.7;max-width:570px}.faction-selects{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.faction-choice{padding:14px;border:1px solid #ffffff24;background:#ffffff05}.faction-choice label{display:block;color:#c7ae70;font-size:9px;letter-spacing:.17em;text-transform:uppercase;margin-bottom:8px}.faction-choice select{width:100%;padding:10px;color:#eee7db;background:#171a1f;border:1px solid #ffffff20;font:12px Manrope,sans-serif}.faction-choice select option{background:#171a1f}.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:15px}.modal-note{font-size:9px;color:#92969c;line-height:1.5}.victory-banner{position:absolute;inset:0;z-index:5;display:none;place-items:center;background:#05070ac9;backdrop-filter:blur(4px)}.victory-banner.show{display:grid}.victory-card{padding:32px;text-align:center;border:1px solid #d9bc7a88;background:#171a1f;box-shadow:0 20px 70px #0009;max-width:420px}.victory-card h2{font:500 28px Cinzel,serif;color:#e6cc8d;margin:8px}.victory-card p{font-size:12px;color:#b7b4ab;line-height:1.6}.victory-card .btn{margin-top:10px}
+@media(max-width:1100px){.app{padding:0 12px}.layout{grid-template-columns:205px minmax(350px,1fr) 205px;gap:9px}.left-panel,.right-panel{padding:14px 11px}.roster-item{padding:6px 5px}.roster-item span:last-child{font-size:9px}}
+@media(max-width:800px){html,body{overflow:auto}.app{height:auto;min-height:100vh;grid-template-rows:56px auto 28px;padding:0 10px}.header-right{display:none}.layout{grid-template-columns:1fr 1fr;grid-template-rows:minmax(430px,62vh) auto;gap:8px}.center-stage{grid-column:1/3;grid-row:1}.left-panel,.right-panel{min-height:330px}.actions{margin-top:8px}.panel-title{font-size:15px}.footer{font-size:7px}.modal{padding:24px 18px}.modal h2{font-size:22px}}
+@media(max-width:480px){.layout{grid-template-columns:1fr;grid-template-rows:minmax(380px,58vh) auto auto}.center-stage{grid-column:1;grid-row:1}.left-panel,.right-panel{min-height:280px}.faction-selects{grid-template-columns:1fr}.brand h1{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand"><div class="sigil">✦</div><div><h1>DARK AGE DOMINION</h1><small>Sovereign Realms of Mythril Mountain</small></div></div><div class="header-right"><span>Two-player strategy</span><span class="live">Match ready</span></div></header>
+<main class="layout">
+<aside class="panel left-panel"><div><div class="eyebrow">The sovereign seat</div><h2 class="panel-title">White Star Empire</h2></div><div class="turn-card"><div class="faction-mark" id="leftMark">✦</div><div><div class="turn-name" id="leftFaction">White Star Empire</div><div class="turn-caption" id="leftTurn">Player one · South</div></div><div class="turn-pip" id="leftPip"></div></div><div class="stat-row"><span>Pieces remaining</span><strong id="leftCount">0</strong></div><div class="divider"></div><div class="section-label">Battle formation</div><div class="roster" id="leftRoster"></div><div class="divider"></div><div class="section-label">Selected unit</div><div class="selected-box" id="selectedBox"><p class="selected-name">Choose a unit</p><div class="selected-detail">Select one of your pieces, then choose a highlighted destination.</div></div><div class="hint" id="gameHint">March an Emperor beside an enemy Citadel to claim the throne. Hold all four corners to dominate the mountain.</div><div class="actions"><button class="btn" id="undoBtn">Undo</button><button class="btn" id="newBtn">New match</button></div></aside>
+<section class="center-stage"><canvas id="board" aria-label="Interactive 14 by 14 strategy board"></canvas><div class="board-caption">Mythril Mountain <span>14 × 14 · central 8 × 8 · all squares playable</span></div><div class="corner-legend">four-quarter dominion<br>hold every extreme corner</div><div class="toast" id="toast"></div></section>
+<aside class="panel right-panel"><div><div class="eyebrow">The opposing throne</div><h2 class="panel-title">Black Star Realm</h2></div><div class="turn-card"><div class="faction-mark" id="rightMark" style="color:#e18b76;border-color:#d77e6866;background:radial-gradient(circle,#d76f5b22,transparent 70%)">✦</div><div><div class="turn-name" id="rightFaction">Black Star Realm</div><div class="turn-caption" id="rightTurn">Player two · North</div></div><div class="turn-pip" id="rightPip" style="background:#8c9198;box-shadow:none"></div></div><div class="stat-row"><span>Pieces remaining</span><strong id="rightCount">0</strong></div><div class="divider"></div><div class="section-label">Battle formation</div><div class="roster" id="rightRoster"></div><div class="divider"></div><div class="section-label">Chronicle</div><div id="moveLog" class="hint" style="min-height:84px;max-height:160px;overflow:auto">The match has not yet begun.</div><div class="divider"></div><div class="hint">Citadels crush overlapping enemies. A standard unit cannot take a Citadel. The occupying Empress may command a subjugated Citadel.</div><div class="actions"><button class="btn" id="helpBtn">How to play</button><button class="btn primary" id="startBtn">Begin match</button></div></aside>
+</main>
+<footer class="footer"><span>Ancient ground · precise tactics · four paths to victory</span><span>Pure rules · local hot-seat</span></footer>
+</div>
+<div class="overlay" id="setupOverlay"><div class="modal"><div class="eyebrow">A contest for the mountain</div><h2>Choose your sovereign realms</h2><p>Select two different factions. You will share the board and take turns locally. The standard deployment begins with complete tactical formations on opposite sides.</p><div class="faction-selects"><div class="faction-choice"><label>Player one · South</label><select id="factionOne"></select></div><div class="faction-choice"><label>Player two · North</label><select id="factionTwo"></select></div></div><div class="modal-foot"><div class="modal-note">14 × 14 squares · central 8 × 8 stonefield · three-square mountain ring<br>Click a unit, then a lit square. Click it again to deselect.</div><button class="btn primary" id="deployBtn">Deploy armies</button></div></div></div>
+<div class="victory-banner" id="victory"><div class="victory-card"><div class="eyebrow">Sovereignty claimed</div><h2 id="victoryTitle">Victory</h2><p id="victoryText"></p><button class="btn primary" id="rematchBtn">Rematch</button></div></div>
+<script>
+(()=>{'use strict';
+const N=14, factions=[
+ {name:'White Star Empire',mark:'✦',main:'#e9e1d0',edge:'#e5cc8d',dark:'#8c928f',accent:'#fff6dc',style:'ivory · silver · pale gold'},
+ {name:'Black Star Realm',mark:'✧',main:'#302d3b',edge:'#bc6173',dark:'#171721',accent:'#b78bea',style:'obsidian · void-purple · blood-red'},
+ {name:'Grey Realm — Ash',mark:'◈',main:'#77736e',edge:'#d47c54',dark:'#363639',accent:'#f2a366',style:'weathered charcoal · ember'},
+ {name:'Grey Realm — Basalt',mark:'⬟',main:'#444d59',edge:'#7cafd1',dark:'#242a33',accent:'#a6dcf4',style:'basalt · slate · cold crystal'}
+];
+let pieces=[],turn=0,selected=null,targets=[],history=[],moveNo=1,gameOver=false,started=false,toastTimer,legionOrientationChoice='H',activeFactions=[factions[0],factions[1]];
+const canvas=document.getElementById('board'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+function addPiece(owner,type,x,y,extra={}){pieces.push({id:Math.random().toString(36).slice(2),owner,type,x,y,alive:true,...extra})}
+function alive(p){return p&&p.alive}
+function at(x,y){return pieces.find(p=>p.alive&&p.type!=='Citadel'&&p.x===x&&p.y===y)}
+function citadels(){return pieces.filter(p=>p.alive&&p.type==='Citadel')}
+function pieceAt(x,y){return pieces.find(p=>p.alive&&p.type!=='Citadel'&&p.x===x&&p.y===y)||null}
+function citadelCell(x,y){return citadels().find(c=>x>=c.x&&x<c.x+2&&y>=c.y&&y<c.y+2)||null}
+function resetBoard(){pieces=[];history=[];turn=0;selected=null;targets=[];moveNo=1;gameOver=false;started=true;
+ for(let side=0;side<2;side++){const owner=side,back=side===0?13:0,dir=side===0?-1:1,front=side===0?8:5;
+  addPiece(owner,'Emperor',4,back);addPiece(owner,'Empress',9,back);
+  addPiece(owner,'Rook',1,back);addPiece(owner,'Rook',12,back);addPiece(owner,'Knight',2,back);addPiece(owner,'Knight',11,back);addPiece(owner,'Bishop',3,back);addPiece(owner,'Bishop',10,back);
+  addPiece(owner,'Citadel',6,side===0?12:0);
+  addPiece(owner,'Legion',5,side===0?10:3,{orientation:'H'});
+  for(let x=0;x<N;x++)addPiece(owner,'Pawn',x,front);
+ }
+ render();syncUI();log('The armies take their stations. Player one moves first.');showToast('The battle for Mythril Mountain begins.');
+}
+function ownerControl(p){if(p.type==='Citadel'&&p.subjugatedBy!==undefined)return p.subjugatedBy;return p.owner}
+function footprint(p){if(p.type==='Citadel')return [[p.x,p.y],[p.x+1,p.y],[p.x,p.y+1],[p.x+1,p.y+1]];if(p.type==='Legion')return p.orientation==='H'?[[p.x,p.y],[p.x+1,p.y]]:[[p.x,p.y],[p.x,p.y+1]];return [[p.x,p.y]]}
+function inside(x,y){return x>=0&&y>=0&&x<N&&y<N}
+function onPiece(p,x,y){return footprint(p).some(([a,b])=>a===x&&b===y)}
+function isPathBlocked(p,x,y){let dx=Math.sign(x-p.x),dy=Math.sign(y-p.y),steps=Math.max(Math.abs(x-p.x),Math.abs(y-p.y));for(let i=1;i<steps;i++){let xx=p.x+dx*i,yy=p.y+dy*i;if(!inside(xx,yy)||pieceAt(xx,yy)||citadelCell(xx,yy))return true}return false}
+function candidate(p,x,y,orientation=p.orientation){
+ if(!inside(x,y))return false;
+ let cells=p.type==='Citadel'?[[x,y],[x+1,y],[x,y+1],[x+1,y+1]]:p.type==='Legion'?(orientation==='H'?[[x,y],[x+1,y]]:[[x,y],[x,y+1]]):[[x,y]];
+ if(cells.some(([a,b])=>!inside(a,b)))return false;
+ for(const [a,b] of cells){const q=pieceAt(a,b);if(q&&q.owner===ownerControl(p))return false;const c=citadelCell(a,b);if(c&&c.id!==p.id&&p.type!=='Citadel'&&p.type!=='Empress')return false;if(c&&c.id!==p.id&&p.type==='Empress'&&c.owner===p.owner)return false}
+ return true;
+}
+function movesFor(p){let out=[],ctrl=ownerControl(p),dirs=[];const add=(x,y,o)=>{if(candidate(p,x,y,o))out.push({x,y,orientation:o})};
+ if(p.type==='Citadel'){
+  const subjugated=p.subjugatedBy!==undefined;for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;for(let n=1;n<=(subjugated?13:1);n++){let x=p.x+dx*n,y=p.y+dy*n;if(!inside(x,y)||x+1>=N||y+1>=N)break;if(!candidate(p,x,y))break;add(x,y);if(pieceAt(x,y)||pieceAt(x+1,y)||pieceAt(x,y+1)||pieceAt(x+1,y+1)||citadelCell(x,y))break}}
+  return out;
+ }
+ if(p.type==='Legion'){
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])for(let n=1;n<=2;n++)for(const o of ['H','V']){let x=p.x+dx*n,y=p.y+dy*n;if(!candidate(p,x,y,o))continue;let cells=o==='H'?[[x,y],[x+1,y]]:[[x,y],[x,y+1]],enemyCount=cells.filter(([a,b])=>{let q=pieceAt(a,b);return q&&q.owner!==ctrl}).length;if(o==='V'&&enemyCount>1)continue;if(n===2){let mx=p.x+(dx>0?1:dx<0?-1:0),my=p.y+(dy>0?1:dy<0?-1:0);if(pieceAt(mx,my)||citadelCell(mx,my))continue}add(x,y,o)}return out;
+ }
+ if(p.type==='Pawn'){
+  let dy=ctrl===0?-1:1,forwardY=p.y+dy;
+  if(inside(p.x,forwardY)&&!pieceAt(p.x,forwardY)&&!citadelCell(p.x,forwardY)){add(p.x,forwardY);let start=ctrl===0?8:5;if(p.y===start&&inside(p.x,p.y+2*dy)&&!pieceAt(p.x,p.y+2*dy)&&!citadelCell(p.x,p.y+2*dy))add(p.x,p.y+2*dy)}
+  for(let dx of [-1,1]){let x=p.x+dx,y=p.y+dy,q=pieceAt(x,y);if(q&&q.owner!==ctrl)add(x,y);const c=citadelCell(x,y);if(c&&c.owner!==ctrl&&c.type!=='Citadel')add(x,y)}return out;
+ }
+ const max=p.type==='Emperor'?1:13;
+ if(p.type==='Knight'){
+  for(const [dx,dy] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){let x=p.x+dx,y=p.y+dy;if(candidate(p,x,y))add(x,y)}return out;
+ }
+ for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+  if(!dx&&!dy)continue;if(p.type==='Rook'&&dx&&dy)continue;if(p.type==='Bishop'&&(!dx||!dy))continue;
+  for(let n=1;n<=max;n++){let x=p.x+dx*n,y=p.y+dy*n;if(!candidate(p,x,y))break;add(x,y);if(p.type==='Emperor'||pieceAt(x,y)||citadelCell(x,y))break}
+ }return out;
+}
+function targetFor(p,x,y){let options=targets.filter(t=>t.x===x&&t.y===y);return options.find(t=>t.orientation===legionOrientationChoice)||options[0]||null}
+function saveSnapshot(){history.push(JSON.stringify({pieces,turn,moveNo,gameOver}));if(history.length>80)history.shift()}
+function applyMove(p,m){saveSnapshot();let ctrl=ownerControl(p),captured=[];
+ if(p.type==='Citadel'){
+  const old=footprint(p);p.x=m.x;p.y=m.y;
+  for(const q of pieces){if(!q.alive||q.id===p.id||q.type==='Citadel'||ownerControl(q)===ctrl)continue;if(footprint(p).some(([x,y])=>onPiece(q,x,y))){q.alive=false;captured.push(q)}}
+ }else if(p.type==='Empress'&&citadelCell(m.x,m.y)&&citadelCell(m.x,m.y).owner!==p.owner){let c=citadelCell(m.x,m.y);c.subjugatedBy=p.owner;p.alive=false;captured.push(null);}
+ else {
+  const oldOrient=p.orientation;
+  if(p.type==='Legion')p.orientation=m.orientation||oldOrient;
+  let nextCells=p.type==='Legion'?(p.orientation==='H'?[[m.x,m.y],[m.x+1,m.y]]:[[m.x,m.y],[m.x,m.y+1]]):[[m.x,m.y]];
+  const crushes=[];
+  for(const cell of nextCells){let q=pieceAt(cell[0],cell[1]);if(q&&q.owner!==ctrl&&!crushes.includes(q))crushes.push(q)}
+  if(p.type==='Legion'){let max=p.orientation==='V'?1:2;for(const q of crushes.slice(0,max)){q.alive=false;captured.push(q)}}else if(p.type!=='Emperor')for(const q of crushes){q.alive=false;captured.push(q)}
+  p.x=m.x;p.y=m.y;
+ }
+ let notation=`${moveNo}. ${activeFactions[ctrl].mark} ${p.type}${p.type==='Legion'?` ${m.orientation||p.orientation}`:''} → ${String.fromCharCode(65+m.x)}${N-m.y}${captured.length?' ×'+captured.filter(Boolean).length:''}`;
+ log(notation,true);
+ if(p.type==='Emperor'&&p.alive){let target=citadels().find(c=>c.owner!==p.owner&&touches(p,c));if(target){finish(p.owner,'Citadel Infiltration: the Emperor reaches the enemy Citadel.');return}let reclaimed=citadels().find(c=>c.owner===p.owner&&c.subjugatedBy!==undefined&&c.subjugatedBy!==p.owner&&touches(p,c));if(reclaimed){delete reclaimed.subjugatedBy;finish(p.owner,'Royal Reclamation: the Emperor frees the friendly Citadel.');return}}
+ if(cornerWinner()!==null){finish(cornerWinner(),'Four-Quarter Domination: all four extreme corners are held.');return}
+ const enemy=1-ctrl;let king=pieces.find(q=>q.alive&&q.type==='Emperor'&&q.owner===enemy);
+ if(!king){finish(ctrl,'The opposing Emperor has fallen.');return}
+ if(isInCheck(enemy)&&!hasAnyMove(enemy)){finish(ctrl,'Royal Checkmate: the opposing Emperor has no escape.');return}
+ turn=enemy;if(turn===0)moveNo++;
+ selected=null;targets=[];render();syncUI();
+}
+function touches(king,c){return footprint(c).some(([x,y])=>Math.max(Math.abs(king.x-x),Math.abs(king.y-y))<=1)}
+function cornerWinner(){for(const owner of [0,1]){if([[0,0],[13,0],[0,13],[13,13]].every(([x,y])=>pieces.some(p=>p.alive&&ownerControl(p)===owner&&onPiece(p,x,y))))return owner}return null}
+function attacksSquare(p,x,y){if(ownerControl(p)===p.targetOwner)return false;const ms=movesFor(p);return ms.some(m=>p.type==='Citadel'?[[m.x,m.y],[m.x+1,m.y],[m.x,m.y+1],[m.x+1,m.y+1]].some(([a,b])=>a===x&&b===y):p.type==='Legion'?(m.orientation==='H'?[[m.x,m.y],[m.x+1,m.y]]:[[m.x,m.y],[m.x,m.y+1]]).some(([a,b])=>a===x&&b===y):m.x===x&&m.y===y)}
+function isInCheck(owner){let king=pieces.find(p=>p.alive&&p.type==='Emperor'&&p.owner===owner);if(!king)return true;return pieces.some(p=>p.alive&&ownerControl(p)!==owner&&attacksSquare({...p,targetOwner:owner},king.x,king.y))}
+function hasAnyMove(owner){return pieces.some(p=>p.alive&&ownerControl(p)===owner&&movesFor(p).length>0)}
+function finish(owner,reason){gameOver=true;selected=null;targets=[];syncUI();render();$('victoryTitle').textContent=`${activeFactions[owner].name} prevails`;$('victoryText').textContent=reason;$('victory').classList.add('show');log(reason,true)}
+function sizeCanvas(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);render()}
+function geometry(){const w=canvas.clientWidth,h=canvas.clientHeight,tw=Math.min((w-46)/N,(h-100)/(N*.56)),th=tw*.5;return {w,h,tw,th,cx:w/2,cy:h/2+5}}
+function center(x,y,g){return [g.cx+(x-y)*g.tw/2,g.cy+(x+y-(N-1))*g.th/2]}
+function vertex(x,y,g){return [g.cx+(x-y)*g.tw/2,g.cy+(x+y-N)*g.th/2]}
+function poly(points,fill,stroke='#00000000',width=1){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke!=='#00000000'){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+function drawBoard(){const g=geometry();ctx.clearRect(0,0,g.w,g.h);
+ let outer=[vertex(0,0,g),vertex(N,0,g),vertex(N,N,g),vertex(0,N,g)];
+ ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=34;ctx.shadowOffsetY=18;poly(outer,'#121315','#876e4833',2);ctx.restore();
+ // The three-square mountain ring has rough, individually cut stone faces.
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  let ring=x<3||x>=11||y<3||y>=11,centerStone=!ring;let p=[vertex(x,y,g),vertex(x+1,y,g),vertex(x+1,y+1,g),vertex(x,y+1,g)];
+  let light=((x*7+y*13)%5)*.006;
+  let base=centerStone?( ((x+y)%2)?'#48463f':'#403e38'):( ((x*5+y*3)%4)?'#292c30':'#303238');
+  poly(p,base,'#080a0dcc',.8);
+  if(ring&&((x+y)%3===0)){let c=p[0],d=p[2];ctx.strokeStyle='#d2c49b10';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(c[0]+g.tw*.09,c[1]+g.th*.2);ctx.lineTo(d[0]-g.tw*.2,d[1]-g.th*.15);ctx.stroke()}
+  if(centerStone){poly([p[0],p[1],[(p[1][0]+p[2][0])/2,(p[1][1]+p[2][1])/2]],`rgba(218,190,132,${light})`)}
+ }
+ // Make the central 8x8 tactical field read as an inset, perfectly gridded stone arena.
+ const field=[vertex(3,3,g),vertex(11,3,g),vertex(11,11,g),vertex(3,11,g)];poly(field,'#00000000','#cbb47b66',2);
+ for(let i=0;i<4;i++){let [x,y]=[[0,0],[13,0],[0,13],[13,13]][i],[px,py]=center(x,y,g);ctx.save();ctx.shadowColor='#f1d78d';ctx.shadowBlur=12;ctx.fillStyle='#ddc27c';ctx.beginPath();ctx.arc(px,py,3.2,0,Math.PI*2);ctx.fill();ctx.restore()}
+ // Tiny engraved coordinates along two edges, understated to keep the board pure.
+ ctx.fillStyle='#aaa08c';ctx.font='8px Manrope';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let i=0;i<N;i++){let [px,py]=center(i,13,g);ctx.fillStyle='#c2b9a2';ctx.globalAlpha=.5;ctx.fillText(String.fromCharCode(65+i),px,py+g.th*.62);let [qx,qy]=center(0,i,g);ctx.fillText(String(N-i),qx-g.tw*.62,qy);}
+ ctx.globalAlpha=1;
+ pieces.filter(p=>p.alive).sort((a,b)=>(a.x+a.y)-(b.x+b.y)).forEach(p=>drawPiece(p,g));
+ if(selected){for(const m of targets){let [px,py]=center(m.x,m.y,g),r=targetRadius(selected,m,g);ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fillStyle='rgba(232,202,129,.22)';ctx.fill();ctx.strokeStyle='rgba(245,219,153,.82)';ctx.lineWidth=1.5;ctx.stroke();ctx.beginPath();ctx.arc(px,py,2.2,0,Math.PI*2);ctx.fillStyle='#ffedbd';ctx.fill()}}
+ if(selected){for(const [x,y] of footprint(selected)){let [px,py]=center(x,y,g);ctx.beginPath();ctx.arc(px,py,Math.min(g.tw,g.th)*.43,0,Math.PI*2);ctx.strokeStyle='#f3d288';ctx.lineWidth=2;ctx.stroke()}}
+}
+function targetRadius(p,m,g){return Math.max(4,Math.min(g.tw,g.th)*.34)}
+function drawPiece(p,g){const [x,y]=center(p.x,p.y,g),f=activeFactions[p.owner],active=ownerControl(p)!==p.owner;
+ const isBig=p.type==='Citadel'||p.type==='Legion';let w=p.type==='Citadel'?g.tw*1.72:p.type==='Legion'?g.tw*1.22:g.tw*.72,h=p.type==='Citadel'?g.th*2.08:p.type==='Legion'?g.th*.92:g.th*.94;
+ let raise=p.type==='Citadel'?g.th*.48:p.type==='Legion'?g.th*.30:g.th*.48;
+ if(p.type==='Citadel'){x;let verts=[vertex(p.x,p.y,g),vertex(p.x+2,p.y,g),vertex(p.x+2,p.y+2,g),vertex(p.x,p.y+2,g)];let cx=verts.reduce((s,v)=>s+v[0],0)/4,cy=verts.reduce((s,v)=>s+v[1],0)/4;drawCitadel(p,f,cx,cy,g,active);return}
+ ctx.save();ctx.translate(x,y);
+ // Ground shadow and pedestal
+ ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(2,raise*.54,w*.55,h*.44,0,0,Math.PI*2);ctx.fill();
+ const grad=ctx.createLinearGradient(-w/2,-raise*.1,w/2,raise);grad.addColorStop(0,f.edge);grad.addColorStop(.55,f.main);grad.addColorStop(1,f.dark);
+ ctx.fillStyle=grad;ctx.strokeStyle=f.edge;ctx.lineWidth=1;
+ if(p.type==='Legion'){
+  let ww=p.orientation==='H'?g.tw*1.75:g.tw*.78,hh=p.orientation==='H'?g.th*.9:g.th*1.8;
+  ctx.beginPath();ctx.ellipse(0,raise*.35,ww*.53,hh*.42,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle=f.dark;ctx.beginPath();ctx.ellipse(0,-raise*.08,ww*.5,hh*.43,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle=f.accent;ctx.font=`bold ${Math.max(11,g.th*.68)}px Cinzel`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.orientation==='H'?'Ⅱ':'Ⅱ',0,-raise*.1);
+ }else{
+  ctx.beginPath();ctx.ellipse(0,raise*.42,w*.52,h*.42,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.ellipse(0,-raise*.02,w*.39,h*.34,0,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();ctx.stroke();
+  let symbol=({Emperor:'♔',Empress:'♕',Bishop:'♗',Knight:'♘',Rook:'♖',Pawn:'♙'})[p.type]||'✦';
+  ctx.fillStyle=f.accent;ctx.font=`${Math.max(10,g.th*.78)}px Cinzel`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor=f.edge;ctx.shadowBlur=4;ctx.fillText(symbol,0,-raise*.02);ctx.shadowBlur=0;
+ }
+ if(active){ctx.beginPath();ctx.arc(0,-raise*.08,Math.max(w,h)*.47,0,Math.PI*2);ctx.strokeStyle='#d95985';ctx.lineWidth=1.5;ctx.stroke()}
+ ctx.restore();
+}
+ function drawCitadel(p,f,x,y,g,active){
+  ctx.save();ctx.translate(x,y+g.th*.1);let width=g.tw*1.52,raise=g.th*.92;
+  ctx.fillStyle='#000b';ctx.beginPath();ctx.ellipse(3,raise*.72,width*.57,g.th*.64,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=f.dark;ctx.strokeStyle=f.edge;ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.moveTo(-width/2,0);ctx.lineTo(width/2,0);ctx.lineTo(width/2,raise*.38);ctx.lineTo(0,raise*.62);ctx.lineTo(-width/2,raise*.38);ctx.closePath();ctx.fill();ctx.stroke();
+  let grd=ctx.createLinearGradient(-width/2,-raise,width/2,raise*.35);grd.addColorStop(0,f.edge);grd.addColorStop(.28,f.main);grd.addColorStop(1,f.dark);ctx.fillStyle=grd;
+  ctx.beginPath();ctx.moveTo(-width*.48,-raise*.08);ctx.lineTo(-width*.40,-raise*.82);ctx.lineTo(-width*.15,-raise*.62);ctx.lineTo(0,-raise);ctx.lineTo(width*.16,-raise*.62);ctx.lineTo(width*.42,-raise*.82);ctx.lineTo(width*.48,-raise*.08);ctx.lineTo(0,raise*.28);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle=f.accent;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-raise*.78);ctx.lineTo(0,raise*.1);ctx.moveTo(-width*.3,-raise*.16);ctx.lineTo(0,raise*.12);ctx.lineTo(width*.3,-raise*.16);ctx.stroke();
+  ctx.fillStyle=f.accent;ctx.font=`${Math.max(11,g.th*.64)}px Cinzel`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✦',0,-raise*.34);
+  if(p.subjugatedBy!==undefined){ctx.strokeStyle='#db5f8c';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-raise*.32,width*.53,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#f0a3bc';ctx.font=`bold ${Math.max(8,g.th*.35)}px Manrope`;ctx.fillText('♕',width*.42,-raise*.72)}
+  if(active){ctx.strokeStyle='#f0b5d0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-raise*.34,width*.6,0,Math.PI*2);ctx.stroke()}
+  ctx.restore();
+ }
+ function boardPoint(clientX,clientY){let r=canvas.getBoundingClientRect(),g=geometry(),px=clientX-r.left-g.cx,py=clientY-r.top-g.cy;let a=2*px/g.tw,b=2*py/g.th+(N-1);return {x:Math.round((a+b)/2),y:Math.round((b-a)/2)}}
+ function handleBoardClick(e){if(!started||gameOver)return;let {x,y}=boardPoint(e.clientX,e.clientY);if(!inside(x,y))return;
+  if(selected){let m=targetFor(selected,x,y);if(m){applyMove(selected,m);return}}
+  let p=pieceAt(x,y);if(!p){let c=citadelCell(x,y);if(c&&ownerControl(c)===turn)p=c}
+  if(p&&ownerControl(p)===turn){selected=p;if(p.type==='Legion')legionOrientationChoice=p.orientation;targets=movesFor(p);render();syncSelected();return}
+  selected=null;targets=[];render();syncSelected();
+ }
+ function showToast(message){let el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+ function log(message,prepend=false){let el=$('moveLog');if(el.textContent==='The match has not yet begun.')el.textContent='';let row=document.createElement('div');row.textContent=message;row.style.cssText='padding:4px 0;border-bottom:1px solid #ffffff0d;color:#bbb8ae';prepend?el.prepend(row):el.append(row);while(el.children.length>12)el.removeChild(el.lastChild);el.scrollTop=prepend?0:el.scrollHeight}
+ function render(){drawBoard()}
+ function typeCounts(owner){let result={Emperor:0,Empress:0,Citadel:0,Legion:0,Bishop:0,Knight:0,Rook:0,Pawn:0};for(const p of pieces)if(p.alive&&ownerControl(p)===owner)result[p.type]=(result[p.type]||0)+1;return result}
+ function rosterHTML(owner){let c=typeCounts(owner),items=[['Emperor','♔'],['Empress','♕'],['Citadel','⬟'],['Legion','Ⅱ'],['Bishop','♗'],['Knight','♘'],['Rook','♖'],['Pawn','♙']];return items.map(([name,icon])=>`<div class="roster-item"><span class="mini-token">${icon}</span><span>${name}</span><b>${c[name]}</b></div>`).join('')}
+ function syncUI(){let one=Number($('factionOne').value||0),two=Number($('factionTwo').value||1);let f1=started?activeFactions[0]:factions[one],f2=started?activeFactions[1]:factions[two];
+  $('leftFaction').textContent=f1.name;$('rightFaction').textContent=f2.name;$('leftMark').textContent=f1.mark;$('rightMark').textContent=f2.mark;
+  $('leftMark').style.color=f1.edge;$('leftMark').style.borderColor=f1.edge+'88';$('rightMark').style.color=f2.edge;$('rightMark').style.borderColor=f2.edge+'88';
+  $('leftTurn').textContent=`Player one · South${turn===0&&started?' · Your move':''}`;$('rightTurn').textContent=`Player two · North${turn===1&&started?' · Your move':''}`;
+  $('leftPip').style.opacity=started&&turn===0&&!gameOver?'1':'.2';$('rightPip').style.opacity=started&&turn===1&&!gameOver?'1':'.2';
+  $('leftCount').textContent=pieces.filter(p=>p.alive&&ownerControl(p)===0).length;$('rightCount').textContent=pieces.filter(p=>p.alive&&ownerControl(p)===1).length;
+  $('leftRoster').innerHTML=rosterHTML(0);$('rightRoster').innerHTML=rosterHTML(1);
+  $('startBtn').textContent=started?'Match active':'Begin match';$('startBtn').disabled=started;
+  $('undoBtn').disabled=!history.length||gameOver;
+  syncSelected();
+ }
+ function syncSelected(){let box=$('selectedBox');if(!selected){box.innerHTML='<p class="selected-name">Choose a unit</p><div class="selected-detail">Select one of your pieces, then choose a highlighted destination.</div>';return}
+  let extra=selected.type==='Citadel'?(selected.subjugatedBy!==undefined?'Subjugated · moves with Empress range · crushes on landing':'2 × 2 footprint · king-step · crushes enemies'):
+    selected.type==='Legion'?`Two-square ${selected.orientation==='H'?'horizontal':'vertical'} formation · up to 2 orthogonal squares · captures ${selected.orientation==='H'?'up to two':'one'} unit`:
+    selected.type==='Pawn'?'Moves forward · captures diagonally · double-step from starting rank':selected.type==='Emperor'?'One square any direction · Citadel touch wins':`${selected.type} · ${selected.type==='Knight'?'L-shaped leap':selected.type==='Empress'?'unlimited Queen range':selected.type==='Rook'?'unlimited orthogonal':'unlimited diagonal'} movement`;
+  box.innerHTML=`<p class="selected-name">${selected.type}${selected.subjugatedBy!==undefined?' · Subjugated':''}</p><div class="selected-detail">${extra}<br>${targets.length} legal destination${targets.length===1?'':'s'} illuminated.</div>${selected.type==='Legion'?`<button class="btn" id="rotateLegion" style="margin-top:9px;padding:7px;width:100%">Preview ${selected.orientation==='H'?'vertical':'horizontal'} orientation</button>`:''}`;
+ }
+ function setupOptions(){for(const id of ['factionOne','factionTwo']){let el=$(id);if(el.options.length)continue;factions.forEach((f,i)=>{let o=document.createElement('option');o.value=i;o.textContent=f.name;el.append(o)})} $('factionOne').value='0';$('factionTwo').value='1'}
+ function begin(){if($('factionOne').value===$('factionTwo').value){showToast('Choose two different realms.');return}let a=Number($('factionOne').value),b=Number($('factionTwo').value);activeFactions=[factions[a],factions[b]];
+  // Preserve all four palette definitions for the setup list, and map the chosen pair to player sides.
+  $('setupOverlay').style.display='none';$('victory').classList.remove('show');resetBoard();
+ }
+ function openSetup(){started=false;gameOver=false;selected=null;targets=[];history=[];$('victory').classList.remove('show');$('setupOverlay').style.display='grid';$('moveLog').textContent='The match has not yet begun.';render();syncUI()}
+ function undo(){if(!history.length||gameOver)return;let state=JSON.parse(history.pop());pieces=state.pieces;turn=state.turn;moveNo=state.moveNo;gameOver=state.gameOver;selected=null;targets=[];render();syncUI();log('Last move withdrawn.',true)}
+ canvas.addEventListener('click',handleBoardClick);
+ window.addEventListener('resize',sizeCanvas);
+ $('deployBtn').addEventListener('click',begin);$('newBtn').addEventListener('click',openSetup);$('undoBtn').addEventListener('click',undo);$('rematchBtn').addEventListener('click',openSetup);
+ $('startBtn').addEventListener('click',()=>started?null:begin());
+ $('helpBtn').addEventListener('click',()=>{showToast('Select your piece, then a glowing destination. Capture the Emperor, touch a Citadel, or hold all four corners.')});
+ $('factionOne').addEventListener('change',()=>{if($('factionOne').value===$('factionTwo').value)$('factionTwo').value=(Number($('factionOne').value)+1)%factions.length;syncUI()});
+ $('factionTwo').addEventListener('change',()=>{if($('factionOne').value===$('factionTwo').value)$('factionOne').value=(Number($('factionTwo').value)+1)%factions.length;syncUI()});
+ $('selectedBox').addEventListener('click',e=>{if(e.target.id==='rotateLegion'&&selected?.type==='Legion'){legionOrientationChoice=legionOrientationChoice==='H'?'V':'H';e.target.textContent=`Preview ${legionOrientationChoice==='H'?'horizontal':'vertical'} orientation`;showToast(`Legion will move ${legionOrientationChoice==='H'?'horizontally':'vertically'} on a shared destination.`)}});
+ setupOptions();sizeCanvas();
+})();
+</script>
+</body>
+</html>
