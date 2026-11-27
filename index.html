@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f7f5" />
+  <title>Open Gel Arena — Play clean. Aim true.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Open Gel Arena home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>OPEN GEL<span class="brand-light"> / ARENA</span></span>
+      </a>
+      <div class="season"><span class="live-dot"></span> SEASON 04 <span class="season-divider">/</span> <span class="muted">NORTH CIRCUIT</span></div>
+      <div class="top-actions"><button class="icon-btn" id="soundToggle" aria-label="Toggle sound">◖))</button><button class="profile"><span class="profile-avatar">R</span><span class="profile-name">Rookie<span class="rank">RANK 01</span></span><span class="chevron">⌄</span></button></div>
+    </header>
+
+    <section class="dashboard" id="home">
+      <aside class="left-rail">
+        <div class="rail-label">PLAY</div>
+        <button class="nav-item active" data-tab="arena"><span class="nav-icon">◉</span><span>Arena</span><span class="active-pip"></span></button>
+        <button class="nav-item" data-tab="loadout"><span class="nav-icon">⌁</span><span>Loadout</span></button>
+        <button class="nav-item" data-tab="ranked"><span class="nav-icon">↗</span><span>Ranked</span></button>
+        <div class="rail-label rail-label-second">DISCOVER</div>
+        <button class="nav-item" data-tab="fieldguide"><span class="nav-icon">▤</span><span>Field guide</span></button>
+        <div class="rail-bottom"><span class="open-badge">OPEN<br><b>BY DESIGN</b></span><span class="version">BUILD 0.4.2<br>iOS · CROSSPLAY</span></div>
+      </aside>
+
+      <section class="main-content">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE ARENA · AVAILABLE</div><h1>Make your mark<span class="title-period">.</span></h1><p class="welcome-copy">A clean shot is a beautiful thing. Step in when you’re ready.</p></div><div class="weather"><span class="weather-icon">◌</span><div><b>CLIMATE CONTROLLED</b><span>18° C · ZERO WIND</span></div></div></div>
+        <div class="arena-card">
+          <canvas id="scene" aria-label="First-person view of the Open Gel Arena"></canvas>
+          <div class="scene-vignette"></div>
+          <div class="scene-meta"><span class="map-tag"><span class="map-tag-dot"></span> ARENA 01</span><span class="map-name">THE WHITEBOX <small>· TRAINING FLOOR</small></span><span class="map-coords">N 41° 23' 08.4" <span>/</span>  W 72° 55' 11.2"</span></div>
+          <div class="scene-top-right"><span class="rec-dot"></span> LIVE FEED <span class="scene-sep">·</span> CAM 01</div>
+          <div class="arena-crosshair"><i></i><i></i><i></i><i></i><span></span></div>
+          <div class="scene-center-hint" id="sceneHint"><span>PREVIEW MODE</span><br>YOUR ARENA IS READY</div>
+          <div class="scene-bottom"><span class="control-tip"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><span class="control-tip"><kbd>␣</kbd> STANCE</span><span class="control-tip"><kbd>CLICK</kbd> FIRE</span><span class="scene-bottom-right">01 <span>/</span> 04 SIGHTLINES CLEAR</span></div>
+        </div>
+        <div class="match-row">
+          <div class="match-heading"><div><span class="eyebrow">CHOOSE YOUR FLOOR</span><h2>Quick match</h2></div><button class="text-link" id="customBtn">CUSTOM RULES <span>↗</span></button></div>
+          <div class="mode-grid">
+            <button class="mode-card selected" data-mode="Duel"><span class="mode-icon duel-icon">1<span>v</span>1</span><span class="mode-info"><b>ONE ON ONE</b><small>DUEL · BEST OF 5</small></span><span class="mode-arrow">↗</span></button>
+            <button class="mode-card" data-mode="Free for all"><span class="mode-icon ffa-icon">✳</span><span class="mode-info"><b>FREE FOR ALL</b><small>4 PLAYERS · NO TEAMS</small></span><span class="mode-arrow">↗</span></button>
+            <button class="mode-card" data-mode="Practice"><span class="mode-icon practice-icon">◎</span><span class="mode-info"><b>PRACTICE RANGE</b><small>AI DUMMY · NO PRESSURE</small></span><span class="mode-arrow">↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="panel-heading"><div><span class="eyebrow">YOUR SESSION</span><h2>Ready room</h2></div><button class="more-btn" id="helpBtn" aria-label="Help">···</button></div>
+        <div class="ready-card"><div class="ready-top"><span class="status-pill"><span class="live-dot"></span> READY</span><span class="privacy">⌑ PRIVATE</span></div><div class="ready-arena"><div class="mini-map"><span class="map-ring r1"></span><span class="map-ring r2"></span><span class="map-center">✳</span><span class="map-dot d1"></span><span class="map-dot d2"></span><span class="map-dot d3"></span></div><div><span class="micro-label">CURRENT ARENA</span><b>THE WHITEBOX</b><span class="map-detail">INDOOR · SYMMETRIC</span></div><span class="mini-arrow">↗</span></div><div class="ready-bottom"><span>QUEUE</span><b id="queueLabel">1V1 DUEL</b><span class="queue-time">~ 2 MIN</span></div></div>
+        <div class="division-block"><div class="block-heading"><span class="eyebrow">DIVISION</span><button class="info-link" id="divisionInfo">WHAT’S THIS? ↗</button></div><div class="division-select"><button class="division-option active" data-division="Stock"><span class="division-check">✓</span><span><b>STOCK</b><small>HOUSE MARKERS · IRON SIGHTS</small></span><span class="div-tag">PURE</span></button><button class="division-option" data-division="Open"><span class="division-check">✓</span><span><b>OPEN</b><small>YOUR MARKER · HIGH CONSISTENCY</small></span></button><button class="division-option" data-division="Open Tech"><span class="division-check">✓</span><span><b>OPEN TECH</b><small>ASSISTIVE GEAR · YOU FIRE</small></span><span class="div-tag tech">TECH</span></button></div></div>
+        <div class="kit-card"><div class="kit-header"><span class="eyebrow">ON THE RACK</span><button class="edit-link" id="editKit">EDIT ↗</button></div><div class="kit-content"><div class="marker-illustration"><div class="marker-body"></div><div class="marker-tank"></div><div class="marker-barrel"></div></div><div class="kit-info"><b>HOUSE LINE / 01</b><span>STOCK CARBINE</span><div class="kit-stats"><span>CONSISTENCY <i><b style="width:72%"></b></i></span><strong>72</strong></div></div></div><div class="opaque-note"><span class="lock-icon">◈</span><span>MAGAZINE MIX <b>SEALED</b></span><span class="mix-dots"><i></i><i></i><i></i></span></div></div>
+        <button class="deploy-btn" id="deployBtn"><span class="deploy-label">ENTER ARENA</span><span class="deploy-sub">START A QUICK MATCH</span><span class="deploy-arrow">↗</span><span class="deploy-shine"></span></button>
+        <div class="fair-play"><span class="fair-icon">✳</span><span>NO PAY-TO-WIN.<br><b>JUST WHAT YOU BRING.</b></span><span class="fair-line"></span></div>
+      </aside>
+    </section>
+
+    <footer class="footer"><span>OPEN GEL ARENA <span class="footer-dot">·</span> ORIGINALLY CREATED BY RAMM.</span><span>THE SPORT IS YOURS TO BUILD ON <span class="footer-arrow">↗</span></span><span class="footer-right">© 2025 OPEN GEL COMMUNITY <span class="footer-dot">·</span> TERMS <span class="footer-dot">·</span> SAFETY</span></footer>
+  </main>
+
+  <div class="game-overlay" id="gameOverlay" aria-hidden="true">
+    <div class="game-topbar"><button class="back-btn" id="exitGame">← <span>LEAVE ARENA</span></button><div class="game-live"><span class="live-dot"></span><span id="gameModeLabel">1V1 DUEL</span><span class="scene-sep">·</span> PRACTICE SESSION</div><div class="round-score"><span>ROUND</span><b id="roundNumber">01</b><span class="score-divider">/</span><span>05</span><i></i><span class="score-small">YOU</span><b id="scoreNumber">00</b></div></div>
+    <div class="game-stage"><canvas id="gameScene"></canvas><div class="game-wash"></div><div class="game-crosshair" id="gameCrosshair"><i></i><i></i><i></i><span></span></div><div class="hit-marker" id="hitMarker">✳</div><div class="game-state" id="gameState"><span class="state-live"><i></i> LIVE ROUND</span><b id="stateMessage">MAKE YOUR MARK.</b><small>BLUE TO HEART · RED TO CAP</small></div><div class="game-bottom-hud"><div class="ammo-hud"><span class="hud-label">MAGAZINE <i>SEALED</i></span><div class="ammo-number"><b id="ammoCount">12</b><span>/ 12</span><div class="ammo-bars" id="ammoBars"></div></div><span class="gel-types"><i class="gel-blue"></i> UNKNOWN BLEND <span>·</span> NO REFILLS</span></div><div class="stance-hud"><span class="hud-label">STANCE</span><div class="stance-buttons"><button class="stance-btn active" data-stance="standing"><span>↑</span><small>STAND</small></button><button class="stance-btn" data-stance="kneel"><span>⌄</span><small>KNEEL</small></button><button class="stance-btn" data-stance="snake"><span>↘</span><small>SNAKE</small></button></div></div><div class="aim-hud"><span class="hud-label">MARKER</span><b>HOUSE LINE / 01</b><span class="aim-readout"><span class="aim-dot"></span> IRON SIGHTS <span>·</span> STOCK</span></div></div><div class="touch-controls"><div class="move-pad" id="movePad"><div class="move-stick" id="moveStick"></div><span class="pad-label">MOVE</span></div><div class="look-pad" id="lookPad"><span>DRAG TO AIM</span></div><button class="touch-stance" id="touchStance">KNEEL</button><button class="touch-fire" id="touchFire"><span>●</span> FIRE</button><button class="touch-reload" id="touchReload">↻</button></div><div class="game-toast" id="gameToast">HIT CONFIRMED <span>+100</span></div></div></div>
+    <div class="round-end" id="roundEnd"><div class="round-end-card"><span class="eyebrow">ROUND COMPLETE</span><h2 id="endTitle">CLEAN ELIMINATION.</h2><p id="endDescription">The other player is out. Reset your stance and go again.</p><div class="end-stats"><span>ACCURACY <b id="accuracyStat">100%</b></span><span>GEL USED <b id="gelStat">01 / 12</b></span><span>STANCE <b id="stanceStat">STANDING</b></span></div><button class="next-round" id="nextRound">NEXT ROUND <span>↗</span></button></div></div>
+    <div class="mobile-tip" id="mobileTip">MOVE WITH LEFT THUMB <span>·</span> AIM BY DRAGGING <span>·</span> FIRE WHEN READY</div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <link rel="icon" href="data:,">
+  <script src="game.js?v=20261127-2"></script>
+</body>
+</html>
